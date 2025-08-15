@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "LANL TOPS Data Extractor",
+  "version": "1.0.0",
+  "description": "Extract physics and chemistry material data from Los Alamos National Laboratory website. Smart data extraction with flexible save options.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://aphysics2.lanl.gov/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://aphysics2.lanl.gov/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LANL TOPS Data Extractor",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "commands": {
+    "extract-data": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "MacCtrl+Shift+L"
+      },
+      "description": "Quick extract LANL TOPS data"
+    }
+  },
+  "homepage_url": "https://github.com/yourusername/lanl-tops-extractor",
+  "author": "LANL TOPS Data Extractor Team"
+}
